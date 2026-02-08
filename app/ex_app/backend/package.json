@@ -1,0 +1,1 @@
+{"name":"nc_potree-backend","version":"0.1.0","description":"Nextcloud PointCloud External App","type":"module","scripts":{"test":"playwright test"},"devDependencies":{"@playwright/test":"^0.47.0"}}

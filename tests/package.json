@@ -1,0 +1,12 @@
+{
+  "name": "nc_potree-backend-tests",
+  "version": "1.0.0",
+  "description": "Puppeteer integration tests for nc_potree backend",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test tests/puppeteer/integration.spec.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.47.0"
+  }
+}

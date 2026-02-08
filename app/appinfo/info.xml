@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<info xmlns:xsi= "http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+    <!-- Basic App Information -->
+    <id>nc_potree</id>
+    <name>PointCloud Viewer</name>
+    <summary>3D PointCloud Viewer using Potree</summary>
+    <description><![CDATA[
+        View and interact with large point clouds in 3D directly from Nextcloud.
+        Supports LAS, LAZ, and E57 formats with automatic conversion to Potree.
+        Features:
+        * WebGL-based rendering with Potree
+        * Automatic conversion on file upload
+        * Configurable cache duration (default: 30 days)
+        * Event-driven cache cleanup on file deletion
+        * Progressive LOD rendering for large datasets
+    ]]></description>
+    <version>0.1.0</version>
+    <licence>agpl</licence>
+    <author mail="your-email@example.com" homepage="https://github.com/your-username/nc_potree">Your Name</author>
+    <namespace>NCPotree</namespace>
+    <category>tools</category>
+    <website>https://github.com/your-username/nc_potree</website>
+    <bugs>https://github.com/your-username/nc_potree/issues</bugs>
+    <repository type="git">https://github.com/your-username/nc_potree.git</repository>
+
+    <!-- Dependencies -->
+    <dependencies>
+        <nextcloud min-version="28" max-version="32"/>
+    </dependencies>
+
+    <!-- ExApp-specific configuration -->
+    <external-app>
+        <docker-install>
+            <registry>ghcr.io</registry>
+            <image>your-username/nc_potree</image>
+            <image-tag>latest</image-tag>
+        </docker-install>
+
+        <!-- Required API scopes -->
+        <scopes>
+            <value>FILES</value>
+            <value>NOTIFICATIONS</value>
+        </scopes>
+
+        <!-- Route configuration -->
+        <routes>
+            <route>
+                <url>.*</url>
+                <verb>GET,POST,PUT,DELETE</verb>
+                <access_level>USER</access_level>
+                <headers_to_exclude>[]</headers_to_exclude>
+            </route>
+        </routes>
+
+        <!-- Environment variables (configurable by admin) -->
+        <environment-variables>
+            <variable>
+                <name>CACHE_DURATION_DAYS</name>
+                <display-name>Cache duration (days)</display-name>
+                <description>How long to cache converted point clouds before re-converting. Must be > 1.</description>
+                <default>30</default>
+            </variable>
+            <variable>
+                <name>CONVERSION_MAX_SIZE_GB</name>
+                <display-name>Maximum file size for conversion (GB)</display-name>
+                <description>Maximum size of point cloud files that will be converted automatically.</description>
+                <default>10</default>
+            </variable>
+            <variable>
+                <name>POTREE_SAMPLING_METHOD</name>
+                <display-name>Sampling method</display-name>
+                <description>Potree conversion sampling strategy: poisson, poisson_average, or random.</description>
+                <default>poisson</default>
+            </variable>
+        </environment-variables>
+    </external-app>
+</info>
